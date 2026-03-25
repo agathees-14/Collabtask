@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CollabTask Pro | Junior Portal</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="junior">
+  <div id="loading" class="screen-center">
+    <div class="card auth-card">
+      <div class="logo-mark">CP</div>
+      <h1>Junior Portal</h1>
+      <p class="muted">Checking your session...</p>
+    </div>
+  </div>
+
+  <div id="auth-shell" class="screen-center hidden">
+    <div class="card auth-card">
+      <div class="logo-mark">CP</div>
+      <h1>Junior Portal</h1>
+      <p class="muted">Juniors sign in here after joining through an invite link.</p>
+      <form id="login-form">
+        <label class="field">
+          <span>Email</span>
+          <input id="login-email" type="email" required placeholder="junior@company.com" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="login-password" type="password" required placeholder="Password" />
+        </label>
+        <div id="login-error" class="error-msg hidden"></div>
+        <button class="primary-btn wide" type="submit">Sign In</button>
+      </form>
+      <div class="notice">New junior? Open your invite link first on <a href="./invite.html">invite page</a>.</div>
+      <div id="config-warning" class="notice error hidden">Update Supabase config in `config.js` before deploying.</div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CollabTask Pro</p>
+        <h2>Junior Workspace</h2>
+      </div>
+      <div class="top-actions">
+        <span id="junior-name-pill" class="pill"></span>
+        <a class="ghost-link" href="./index.html">Senior Portal</a>
+        <button id="logout-btn" class="ghost-btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <button class="nav-link active" data-panel="overview" type="button">Overview</button>
+        <button class="nav-link" data-panel="inbox" type="button">Inbox</button>
+        <button class="nav-link" data-panel="tasks" type="button">My Tasks</button>
+      </aside>
+
+      <main class="main-shell">
+        <section id="panel-overview" class="panel active">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h3>Your Work Summary</h3>
+            </div>
+          </div>
+          <div id="overview-stats" class="stats-grid"></div>
+          <div class="card split-card">
+            <div>
+              <p class="eyebrow">Team</p>
+              <h4 id="team-name">-</h4>
+              <p id="team-subtitle" class="muted"></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-inbox" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Inbox</p>
+              <h3>New Assignments</h3>
+            </div>
+          </div>
+          <div id="inbox-list" class="stack-list"></div>
+        </section>
+
+        <section id="panel-tasks" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Execution</p>
+              <h3>Accepted Tasks</h3>
+            </div>
+          </div>
+          <div class="filter-row">
+            <button class="filter-btn on" data-task-filter="all" type="button">All</button>
+            <button class="filter-btn" data-task-filter="todo" type="button">To Do</button>
+            <button class="filter-btn" data-task-filter="in-progress" type="button">In Progress</button>
+            <button class="filter-btn" data-task-filter="review" type="button">Review</button>
+            <button class="filter-btn" data-task-filter="done" type="button">Done</button>
+          </div>
+          <div id="junior-task-list" class="stack-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./junior.js"></script>
+</body>
+</html>

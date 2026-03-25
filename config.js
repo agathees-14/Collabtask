@@ -1,0 +1,2 @@
+export const SUPABASE_URL = 'https://skymebflnaycnrwyjlxq.supabase.co';
+export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNreW1lYmZsbmF5Y25yd3lqbHhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzMzU3ODYsImV4cCI6MjA4OTkxMTc4Nn0.iXjLbjp3XCaF2LXqXtL5aAB8-QqKncOzHIXgNudENBI';

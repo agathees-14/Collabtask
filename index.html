@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CollabTask Pro | Senior Portal</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="senior">
+  <div id="loading" class="screen-center">
+    <div class="card auth-card">
+      <div class="logo-mark">CP</div>
+      <h1>Senior Portal</h1>
+      <p class="muted">Connecting to Supabase...</p>
+    </div>
+  </div>
+
+  <div id="auth-shell" class="screen-center hidden">
+    <div class="card auth-card">
+      <div class="logo-mark">CP</div>
+      <h1>Senior Portal</h1>
+      <p class="muted">Only seniors register here. Juniors join through invite links.</p>
+
+      <div class="tabs">
+        <button id="tab-login" class="on" type="button">Sign In</button>
+        <button id="tab-register" type="button">Create Senior Account</button>
+      </div>
+
+      <form id="login-form">
+        <label class="field">
+          <span>Email</span>
+          <input id="login-email" type="email" required placeholder="senior@company.com" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="login-password" type="password" required placeholder="Password" />
+        </label>
+        <div id="login-error" class="error-msg hidden"></div>
+        <button class="primary-btn wide" type="submit">Sign In</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <label class="field">
+          <span>Full Name</span>
+          <input id="register-name" type="text" required placeholder="Senior name" />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input id="register-email" type="email" required placeholder="senior@company.com" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="register-password" type="password" required placeholder="Create password" />
+        </label>
+        <label class="field">
+          <span>Team Name</span>
+          <input id="register-team" type="text" required placeholder="Product Team" />
+        </label>
+        <div id="register-error" class="error-msg hidden"></div>
+        <button class="primary-btn wide" type="submit">Create Senior Account</button>
+      </form>
+
+      <div id="config-warning" class="notice error hidden">Update Supabase config in `config.js` before deploying.</div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CollabTask Pro</p>
+        <h2>Senior Workspace</h2>
+      </div>
+      <div class="top-actions">
+        <span id="senior-name-pill" class="pill"></span>
+        <a class="ghost-link" href="./junior.html">Junior Portal</a>
+        <button id="logout-btn" class="ghost-btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <button class="nav-link active" data-panel="overview" type="button">Overview</button>
+        <button class="nav-link" data-panel="invite" type="button">Invite Juniors</button>
+        <button class="nav-link" data-panel="assign" type="button">Assign Tasks</button>
+        <button class="nav-link" data-panel="tasks" type="button">Assigned Tasks</button>
+        <button class="nav-link" data-panel="team" type="button">Team Members</button>
+      </aside>
+
+      <main class="main-shell">
+        <section id="panel-overview" class="panel active">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h3>Team Snapshot</h3>
+            </div>
+          </div>
+          <div id="overview-stats" class="stats-grid"></div>
+          <div class="card split-card">
+            <div>
+              <p class="eyebrow">Team</p>
+              <h4 id="team-name">-</h4>
+              <p id="team-subtitle" class="muted"></p>
+            </div>
+            <div>
+              <p class="eyebrow">Quick Link</p>
+              <a class="ghost-link" href="./invite.html">Invite Acceptance Page</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-invite" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Invite Flow</p>
+              <h3>Invite Junior By Email</h3>
+            </div>
+          </div>
+          <div class="card form-card">
+            <label class="field">
+              <span>Junior Email</span>
+              <input id="invite-email" type="email" placeholder="junior@company.com" />
+            </label>
+            <button id="create-invite-btn" class="primary-btn" type="button">Create Invite</button>
+            <div class="notice">This version creates the invite in Supabase and gives you a shareable link. You can paste it into email or chat. For automatic email sending, add a Netlify Function later.</div>
+          </div>
+          <div id="invite-result" class="card hidden">
+            <p class="eyebrow">Invite Ready</p>
+            <label class="field">
+              <span>Invite Link</span>
+              <input id="invite-link" readonly />
+            </label>
+            <div class="row-actions">
+              <button id="copy-invite-btn" class="primary-btn" type="button">Copy Link</button>
+              <a id="mailto-link" class="ghost-link" href="#">Open Mail Client</a>
+            </div>
+          </div>
+          <div id="invite-list" class="stack-list"></div>
+        </section>
+
+        <section id="panel-assign" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Task Assignment</p>
+              <h3>Assign Work To Team Junior</h3>
+            </div>
+          </div>
+          <div class="card form-card">
+            <label class="field">
+              <span>Assign To</span>
+              <select id="assign-member"></select>
+            </label>
+            <label class="field">
+              <span>Task Title</span>
+              <input id="assign-title" type="text" placeholder="Implement dashboard filters" />
+            </label>
+            <label class="field">
+              <span>Description</span>
+              <textarea id="assign-desc" placeholder="Explain the work, links, and expectations"></textarea>
+            </label>
+            <div class="three-grid">
+              <label class="field">
+                <span>Due Date</span>
+                <input id="assign-due" type="date" />
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <select id="assign-category">
+                  <option>Development</option>
+                  <option>Design</option>
+                  <option>Research</option>
+                  <option>QA</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Priority</span>
+                <select id="assign-priority">
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+            </div>
+            <button id="assign-task-btn" class="primary-btn" type="button">Assign Task</button>
+          </div>
+        </section>
+
+        <section id="panel-tasks" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Progress</p>
+              <h3>Assigned Tasks</h3>
+            </div>
+          </div>
+          <div class="filter-row">
+            <button class="filter-btn on" data-task-filter="all" type="button">All</button>
+            <button class="filter-btn" data-task-filter="pending" type="button">Pending</button>
+            <button class="filter-btn" data-task-filter="accepted" type="button">Accepted</button>
+            <button class="filter-btn" data-task-filter="rejected" type="button">Rejected</button>
+            <button class="filter-btn" data-task-filter="done" type="button">Completed</button>
+          </div>
+          <div id="senior-task-list" class="stack-list"></div>
+        </section>
+
+        <section id="panel-team" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Membership</p>
+              <h3>Junior Team Members</h3>
+            </div>
+          </div>
+          <div id="team-member-list" class="card-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./senior.js"></script>
+</body>
+</html>

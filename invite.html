@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CollabTask Pro | Accept Invite</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="loading" class="screen-center">
+    <div class="card auth-card">
+      <div class="logo-mark">CP</div>
+      <h1>Invite Acceptance</h1>
+      <p class="muted">Preparing your invite...</p>
+    </div>
+  </div>
+
+  <div id="invite-shell" class="screen-center hidden">
+    <div class="card auth-card">
+      <div class="logo-mark">CP</div>
+      <h1>Join Team</h1>
+      <p id="invite-copy" class="muted">Use the email address that received the invite.</p>
+      <form id="invite-form">
+        <label class="field">
+          <span>Invite Token</span>
+          <input id="invite-token" type="text" readonly />
+        </label>
+        <label class="field">
+          <span>Full Name</span>
+          <input id="invite-name" type="text" required placeholder="Junior name" />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input id="invite-email" type="email" required placeholder="junior@company.com" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="invite-password" type="password" required placeholder="Create password" />
+        </label>
+        <div id="invite-error" class="error-msg hidden"></div>
+        <button class="primary-btn wide" type="submit">Accept Invite & Join</button>
+      </form>
+      <div class="notice">After joining, you will be redirected to the junior portal.</div>
+      <div id="config-warning" class="notice error hidden">Update Supabase config in `config.js` before deploying.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./invite.js"></script>
+</body>
+</html>
